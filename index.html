@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Кава з собою. Свіжообсмажені зерна, швидке приготування, зручне розташування.">
+<meta name="theme-color" content="#c8894d">
+<title>Тут може бути ваша назва — кава з собою</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #fbf6ef;
+  --cream-2: #f5ebe0;
+  --sand: #ecdfce;
+  --light-brown: #d4b48c;
+  --caramel: #c8894d;
+  --caramel-dark: #a67030;
+  --caramel-light: #e8b87d;
+  --text: #4a3423;
+  --text-muted: #7a6858;
+  --white: #fff;
+  --border: rgba(200,137,77,.15);
+  --shadow-sm: 0 2px 8px rgba(74,52,35,.06);
+  --shadow-md: 0 8px 30px rgba(74,52,35,.10);
+  --shadow-lg: 0 20px 60px rgba(74,52,35,.15);
+  --radius: 22px;
+  --t: .4s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 1.2s ease;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.winter { background: linear-gradient(180deg, #f0f6ff 0%, var(--cream) 50%); }
+body.spring { background: linear-gradient(180deg, #fdf2f7 0%, var(--cream) 50%); }
+body.summer { background: linear-gradient(180deg, #fffbe9 0%, var(--cream) 50%); }
+body.autumn { background: linear-gradient(180deg, #fdf4e6 0%, var(--cream) 50%); }
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.15; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(232,184,125,.18) 0%, transparent 35%),
+    radial-gradient(circle at 85% 60%, rgba(200,137,77,.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(212,180,140,.12) 0%, transparent 45%);
+  animation: bgShift 15s ease-in-out infinite alternate;
+}
+@keyframes bgShift {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-10px, -10px); }
+}
+
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.particle {
+  position: absolute; top: -60px;
+  will-change: transform, opacity;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+  10%  { opacity: var(--p-opacity, 1); }
+  90%  { opacity: var(--p-opacity, 1); }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.bean {
+  background: radial-gradient(ellipse at 30% 30%, #c9a078 0%, #8b5e34 40%, #4a2a12 100%);
+  border-radius: 50%; position: relative;
+  box-shadow: 0 2px 6px rgba(74,52,35,.25), inset -2px -2px 3px rgba(0,0,0,.3);
+}
+.bean::before {
+  content: ''; position: absolute; top: 12%; left: 50%;
+  width: 1.5px; height: 76%; background: rgba(26,15,5,.85);
+  transform: translateX(-50%); border-radius: 50%;
+}
+.seasonal { filter: drop-shadow(0 2px 4px rgba(74,52,35,.15)); }
+
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 0; transition: all var(--t);
+}
+.nav.scrolled {
+  padding: 12px 0;
+  background: rgba(251,246,239,.9);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 2px 20px rgba(74,52,35,.08);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 30px;
+  display: flex; justify-content: space-between; align-items: center; gap: 30px;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 900; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+  letter-spacing: -.3px; transition: transform var(--t);
+  max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.logo:hover { transform: scale(1.03); }
+.logo-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--caramel), var(--caramel-dark));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: 0 4px 12px rgba(200,137,77,.35);
+  animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(200,137,77,.35); }
+  50%      { box-shadow: 0 4px 20px rgba(200,137,77,.55); }
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 14.5px; font-weight: 500; color: var(--text);
+  transition: color var(--t); position: relative; padding: 4px 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 50%;
+  width: 0; height: 2px; background: var(--caramel);
+  transition: all var(--t); transform: translateX(-50%); border-radius: 2px;
+}
+.nav-links a:hover { color: var(--caramel); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  padding: 11px 24px;
+  background: var(--caramel); color: var(--white) !important;
+  border-radius: 30px; font-size: 14px; font-weight: 600;
+  transition: all var(--t);
+  box-shadow: 0 6px 18px rgba(200,137,77,.35);
+  display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.nav-cta:hover {
+  background: var(--caramel-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(200,137,77,.45);
+}
+.nav-cta::after { display: none !important; }
+.burger {
+  display: none; width: 42px; height: 42px; border-radius: 12px;
+  background: rgba(200,137,77,.1);
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  transition: background var(--t);
+  flex-shrink: 0;
+}
+.burger:hover { background: rgba(200,137,77,.2); }
+.burger span {
+  width: 20px; height: 2px; background: var(--text); border-radius: 2px;
+  transition: all var(--t); display: block;
+}
+.burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.hero {
+  position: relative; z-index: 5;
+  padding: 150px 30px 90px; max-width: 1300px; margin: 0 auto;
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid var(--border); border-radius: 30px;
+  font-size: 13px; font-weight: 600; color: var(--caramel);
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  opacity: 0; animation: fadeInUp .6s ease .1s forwards;
+}
+.hero-badge .dot {
+  width: 7px; height: 7px; background: var(--caramel); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(200,137,77,.6); }
+  50% { opacity: .8; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(200,137,77,0); }
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 900; letter-spacing: -1.5px;
+  margin-bottom: 24px; color: var(--text);
+  opacity: 0; animation: fadeInUp .8s ease .2s forwards;
+}
+.hero h1 em {
+  font-style: italic; color: var(--caramel);
+  font-weight: 400; position: relative; display: inline-block;
+}
+.hero h1 em::after {
+  content: ''; position: absolute; bottom: 6px; left: 0; right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, rgba(232,184,125,.5), rgba(200,137,77,.5));
+  border-radius: 6px; z-index: -1;
+  transform: scaleX(0); transform-origin: left;
+  animation: underline 1s ease 1s forwards;
+}
+@keyframes underline { to { transform: scaleX(1); } }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-sub {
+  font-size: 1.15rem; color: var(--text-muted);
+  margin-bottom: 36px; max-width: 500px;
+  opacity: 0; animation: fadeInUp .8s ease .35s forwards;
+}
+.hero-cta {
+  display: flex; gap: 14px; margin-bottom: 48px; flex-wrap: wrap;
+  opacity: 0; animation: fadeInUp .8s ease .5s forwards;
+}
+.btn {
+  padding: 15px 30px; border-radius: 40px;
+  font-size: 15px; font-weight: 600; transition: all var(--t);
+  display: inline-flex; align-items: center; gap: 8px;
+  position: relative; overflow: hidden; letter-spacing: .2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--caramel), var(--caramel-dark));
+  color: var(--white);
+  box-shadow: 0 10px 25px rgba(200,137,77,.35);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(200,137,77,.45);
+}
+.btn-ghost {
+  background: rgba(255,255,255,.7); color: var(--text);
+  border: 1.5px solid var(--border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.btn-ghost:hover {
+  border-color: var(--caramel); color: var(--caramel);
+  transform: translateY(-3px); background: var(--white);
+}
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.5);
+  transform: scale(0);
+  animation: rippleAnim .6s ease-out;
+  pointer-events: none;
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+.hero-stats {
+  display: flex; gap: 40px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  opacity: 0; animation: fadeInUp .8s ease .65s forwards;
+}
+.hero-stats > div { display: flex; flex-direction: column; position: relative; }
+.hero-stats > div::before {
+  content: ''; position: absolute; left: -20px; top: 6px; bottom: 6px;
+  width: 1px; background: var(--border);
+}
+.hero-stats > div:first-child::before { display: none; }
+.hero-stats strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; color: var(--caramel);
+}
+.hero-stats span {
+  font-size: 12px; color: var(--text-muted);
+  margin-top: 2px; line-height: 1.3;
+}
+
+.hero-visual {
+  position: relative; height: 500px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; animation: fadeIn .8s ease .4s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+.coffee-display {
+  position: relative; width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(245,235,224,.5));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow:
+    0 30px 80px rgba(74,52,35,.12),
+    0 0 60px rgba(200,137,77,.2),
+    inset 0 -10px 30px rgba(200,137,77,.1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,.9);
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+.coffee-display::after {
+  content: ''; position: absolute; inset: 20px;
+  border-radius: 50%; border: 1.5px dashed rgba(200,137,77,.3);
+  animation: spin 40s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cup-emoji {
+  font-size: 150px;
+  filter: drop-shadow(0 10px 20px rgba(74,52,35,.2));
+  animation: float 4s ease-in-out infinite;
+  position: relative; z-index: 2;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.steam-container {
+  position: absolute; top: -25px; left: 50%;
+  transform: translateX(-50%);
+  width: 100px; height: 90px; z-index: 1;
+}
+.steam-line {
+  position: absolute; bottom: 0;
+  width: 5px; height: 55px;
+  background: linear-gradient(to top, rgba(200,137,77,.6), transparent);
+  border-radius: 50%;
+  animation: steam 3s infinite ease-in-out;
+}
+.steam-line:nth-child(1) { left: 22%; animation-delay: 0s; }
+.steam-line:nth-child(2) { left: 50%; animation-delay: .8s; }
+.steam-line:nth-child(3) { left: 78%; animation-delay: 1.6s; }
+@keyframes steam {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0; }
+  50%  { opacity: .8; }
+  100% { transform: translateY(-60px) scaleX(1.8); opacity: 0; }
+}
+
+.orbit { position: absolute; inset: -40px; pointer-events: none; }
+.orbit-bean {
+  position: absolute; top: 50%; left: 50%;
+  width: 22px; height: 28px;
+  background: radial-gradient(ellipse at 30% 30%, #c9a078, #8b5e34 40%, #4a2a12 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(74,52,35,.3), inset -2px -2px 4px rgba(0,0,0,.3);
+  transform-origin: 0 0;
+  animation: orbitSpin 25s linear infinite;
+}
+.orbit-bean::before {
+  content: ''; position: absolute; top: 12%; left: 50%;
+  width: 2px; height: 76%; background: rgba(26,15,5,.85);
+  transform: translateX(-50%); border-radius: 50%;
+}
+.orbit-bean:nth-child(1) { animation-duration: 22s; animation-delay: 0s; }
+.orbit-bean:nth-child(2) { animation-duration: 25s; animation-delay: -6s; }
+.orbit-bean:nth-child(3) { animation-duration: 28s; animation-delay: -12s; }
+.orbit-bean:nth-child(4) { animation-duration: 24s; animation-delay: -18s; }
+@keyframes orbitSpin {
+  from { transform: translate(0, -190px) rotate(0deg); }
+  to   { transform: translate(0, -190px) rotate(360deg); }
+}
+
+.floating-badge {
+  position: absolute;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  padding: 12px 18px; border-radius: 16px;
+  font-size: 13px; font-weight: 600; color: var(--text);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255,255,255,.9);
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0;
+  animation: badgeIn .6s ease forwards, badgeFloat 5s ease-in-out infinite;
+}
+@keyframes badgeIn { to { opacity: 1; } }
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-10px) rotate(1deg); }
+}
+.floating-badge .icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.floating-badge.b1 { top: 30px; left: 0; animation-delay: .8s, 0s; }
+.floating-badge.b2 { top: 90px; right: 0; animation-delay: 1s, 1s; }
+.floating-badge.b3 { bottom: 40px; left: 30px; animation-delay: 1.2s, 2s; }
+
+.scroll-indicator {
+  position: absolute; bottom: -30px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeIn .8s ease 1.5s forwards;
+}
+.scroll-indicator span {
+  font-size: 11px; color: var(--text-muted);
+  letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+}
+.scroll-mouse {
+  width: 24px; height: 38px;
+  border: 2px solid var(--caramel); border-radius: 14px;
+  position: relative;
+}
+.scroll-mouse::after {
+  content: ''; position: absolute; top: 8px; left: 50%;
+  width: 3px; height: 6px; background: var(--caramel);
+  border-radius: 2px; transform: translateX(-50%);
+  animation: scrollWheel 1.5s ease-in-out infinite;
+}
+@keyframes scrollWheel {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  50%      { transform: translateX(-50%) translateY(8px); opacity: .3; }
+}
+
+section { position: relative; z-index: 5; padding: 90px 30px; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+.section-label {
+  display: inline-block;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: 16px;
+  position: relative; padding-left: 30px;
+}
+.section-label::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  width: 20px; height: 2px; background: var(--caramel);
+  transform: translateY(-50%);
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900; letter-spacing: -1px;
+  margin-bottom: 16px; color: var(--text);
+}
+.section-title em {
+  font-style: italic; font-weight: 400; color: var(--caramel);
+}
+.section-desc {
+  font-size: 1.05rem; color: var(--text-muted); max-width: 600px;
+}
+.section-head {
+  text-align: center; margin-bottom: 50px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.section-head .section-desc { margin: 0 auto; }
+
+.menu-section {
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.6), transparent);
+}
+.tabs {
+  display: flex; justify-content: center; gap: 10px;
+  margin-bottom: 40px; flex-wrap: wrap;
+}
+.tab {
+  padding: 12px 26px;
+  background: rgba(255,255,255,.8);
+  border: 1px solid var(--border); border-radius: 30px;
+  font-size: 14.5px; font-weight: 600; color: var(--text);
+  cursor: pointer; transition: all var(--t);
+  display: inline-flex; align-items: center; gap: 8px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.tab:hover {
+  background: var(--white); border-color: var(--caramel);
+  transform: translateY(-2px);
+}
+.tab.active {
+  background: linear-gradient(135deg, var(--caramel), var(--caramel-dark));
+  color: var(--white); border-color: transparent;
+  box-shadow: 0 8px 20px rgba(200,137,77,.35);
+  transform: translateY(-2px);
+}
+
+.menu-scroll-wrapper { position: relative; padding: 0 60px; }
+.menu-scroll-wrapper::before,
+.menu-scroll-wrapper::after {
+  content: ''; position: absolute; top: 0; bottom: 30px;
+  width: 80px; z-index: 3; pointer-events: none;
+}
+.menu-scroll-wrapper::before {
+  left: 0; background: linear-gradient(to right, var(--cream), transparent);
+}
+.menu-scroll-wrapper::after {
+  right: 0; background: linear-gradient(to left, var(--cream), transparent);
+}
+.menu-scroll {
+  display: flex; gap: 22px;
+  overflow-x: auto;
+  padding: 14px 8px 34px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  cursor: grab;
+  scrollbar-width: none; -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.menu-scroll::-webkit-scrollbar { display: none; }
+.menu-scroll.grabbing { cursor: grabbing; }
+.menu-scroll.grabbing .menu-card { pointer-events: none; }
+
+.menu-card {
+  flex: 0 0 300px; scroll-snap-align: center;
+  background: var(--white); border-radius: 24px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t);
+  border: 1px solid var(--border);
+  user-select: none;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.menu-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(232,184,125,.1), transparent 50%);
+  opacity: 0; transition: opacity var(--t); pointer-events: none;
+}
+.menu-card:hover { box-shadow: var(--shadow-md), 0 0 30px rgba(200,137,77,.2); border-color: rgba(200,137,77,.3); }
+.menu-card:hover::before { opacity: 1; }
+
+.card-badge {
+  position: absolute; top: 16px; right: 16px;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  color: var(--white); font-size: 10.5px; font-weight: 700;
+  border-radius: 20px; letter-spacing: .5px; text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(200,137,77,.35);
+  z-index: 2;
+}
+.card-badge.new {
+  background: linear-gradient(135deg, #7cb342, #558b2f);
+  box-shadow: 0 4px 10px rgba(124,179,66,.35);
+}
+.card-emoji {
+  font-size: 3.6rem; margin-bottom: 14px; display: block;
+  filter: drop-shadow(0 4px 8px rgba(74,52,35,.15));
+  transition: transform var(--t);
+  align-self: center;
+}
+.menu-card:hover .card-emoji { transform: scale(1.15) rotate(-8deg); }
+.menu-card h3 {
+  font-size: 1.2rem; margin-bottom: 6px;
+  color: var(--text); text-align: center;
+}
+.card-desc {
+  font-size: 12.5px; color: var(--text-muted);
+  line-height: 1.5; text-align: center;
+  margin-bottom: 16px; min-height: 38px;
+}
+.card-details {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 14px; font-size: 12px;
+}
+.detail-row {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 10px;
+}
+.detail-label { color: var(--text-muted); font-weight: 500; }
+.detail-value { color: var(--text); font-weight: 600; text-align: right; }
+
+.card-sizes { display: flex; gap: 8px; margin-top: auto; }
+.size {
+  flex: 1; padding: 8px 6px;
+  background: var(--cream-2); border-radius: 10px;
+  text-align: center;
+  transition: all var(--t);
+  border: 1px solid transparent;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.size:hover {
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  color: var(--white); transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(200,137,77,.3);
+}
+.size .vol {
+  display: block; font-size: 10.5px; color: var(--text-muted);
+  font-weight: 500; margin-bottom: 2px; transition: color var(--t);
+}
+.size:hover .vol { color: rgba(255,255,255,.85); }
+.size .price {
+  display: block; font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 900; color: var(--text);
+  transition: color var(--t);
+}
+.size:hover .price { color: var(--white); }
+
+.menu-controls {
+  display: flex; justify-content: center;
+  gap: 12px; margin-top: 12px; align-items: center;
+}
+.scroll-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--white);
+  color: var(--caramel); font-size: 22px; cursor: pointer;
+  transition: all var(--t);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.scroll-btn:hover {
+  background: var(--caramel); color: var(--white);
+  transform: scale(1.08); border-color: var(--caramel);
+  box-shadow: 0 8px 20px rgba(200,137,77,.35);
+}
+.scroll-btn:active { transform: scale(.95); }
+
+.scroll-hint {
+  font-size: 12px; color: var(--text-muted);
+  text-align: center; margin-top: 8px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; opacity: .8;
+}
+.scroll-hint .arrows {
+  display: inline-flex; gap: 4px;
+  animation: arrowBounce 1.5s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(6px); }
+}
+
+.photo-fallback {
+  display: none;
+  position: absolute; inset: 0;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; padding: 20px; text-align: center;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  color: var(--white);
+}
+.no-photo .photo-fallback { display: flex; }
+.pf-icon {
+  font-size: 44px; opacity: .9;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.2));
+}
+.pf-text {
+  font-size: 13px; font-weight: 600;
+  line-height: 1.4;
+}
+.pf-hint {
+  font-size: 10.5px; opacity: .8;
+  background: rgba(0,0,0,.25);
+  padding: 3px 8px; border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  margin-top: 4px;
+}
+
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.about-visual {
+  position: relative; aspect-ratio: 4 / 5;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel-dark));
+}
+.about-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.about-visual::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(74,52,35,.5), transparent 50%);
+  pointer-events: none;
+}
+.about-stamp {
+  position: absolute; bottom: 24px; left: 24px; right: 24px;
+  color: var(--white); z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; line-height: 1.2;
+}
+.about-stamp small {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px; font-weight: 500; opacity: .9;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 4px;
+}
+.about-content h2 { margin-bottom: 24px; }
+.about-content p {
+  color: var(--text-muted);
+  margin-bottom: 18px; font-size: 1.05rem;
+}
+.about-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 18px; margin-top: 30px;
+}
+.about-feature {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px;
+  background: rgba(255,255,255,.7);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  transition: all var(--t);
+}
+.about-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  border-color: rgba(200,137,77,.25);
+}
+.about-feature-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(200,137,77,.3);
+}
+.about-feature h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 700;
+  margin-bottom: 3px; color: var(--text);
+}
+.about-feature p {
+  font-size: 12.5px; color: var(--text-muted); margin: 0;
+}
+
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.feature-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 40px 30px; text-align: center;
+  transition: all var(--t);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--caramel-light), var(--caramel), var(--caramel-dark));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t);
+}
+.feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-icon {
+  width: 74px; height: 74px;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  border-radius: 22px; margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 10px 25px rgba(200,137,77,.3);
+  transition: transform var(--t);
+}
+.feature-card:hover .feature-icon { transform: rotate(-8deg) scale(1.08); }
+.feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text); }
+.feature-card p { color: var(--text-muted); font-size: 14.5px; line-height: 1.6; }
+
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px; gap: 16px;
+}
+.gallery-item {
+  border-radius: 18px; overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t);
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel-dark));
+}
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-md); z-index: 2;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .8s ease;
+  position: relative; z-index: 1;
+}
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(74,52,35,.7) 0%, transparent 60%);
+  opacity: 0; transition: opacity var(--t);
+  z-index: 2; pointer-events: none;
+}
+.gallery-item:hover::after { opacity: 1; }
+.gallery-caption {
+  position: absolute; bottom: 16px; left: 16px; right: 16px;
+  color: var(--white); font-size: 13px; font-weight: 600;
+  z-index: 3; opacity: 0; transform: translateY(10px);
+  transition: all var(--t);
+}
+.gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.testimonial {
+  background: var(--white); border-radius: var(--radius);
+  padding: 32px; position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t);
+  border: 1px solid var(--border);
+}
+.testimonial:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(200,137,77,.25);
+}
+.testimonial::before {
+  content: '"'; position: absolute; top: 8px; left: 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 90px; color: var(--caramel-light);
+  opacity: .5; line-height: 1;
+  transition: all var(--t);
+}
+.testimonial:hover::before { color: var(--caramel); transform: scale(1.1); }
+.testimonial-text {
+  font-size: 14.5px; color: var(--text-muted);
+  line-height: 1.7; margin-bottom: 24px;
+  position: relative; z-index: 1; font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+.author-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--caramel-light), var(--caramel));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-weight: 700; font-size: 16px;
+  box-shadow: 0 4px 12px rgba(200,137,77,.3);
+  flex-shrink: 0;
+}
+.author-name { font-weight: 700; font-size: 14px; color: var(--text); }
+.author-role { font-size: 12px; color: var(--text-muted); }
+.testimonial-stars {
+  margin-left: auto; color: var(--caramel);
+  font-size: 14px; letter-spacing: 1px;
+}
+.reviews-note {
+  text-align: center; margin-top: 40px;
+  padding: 20px 30px;
+  background: rgba(255,255,255,.7);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  font-size: 13.5px; color: var(--text-muted);
+  max-width: 700px; margin-left: auto; margin-right: auto;
+  line-height: 1.7;
+}
+.reviews-note strong { color: var(--caramel); }
+
+.contact-section {
+  background: linear-gradient(135deg, #4a3423 0%, #3d2817 100%);
+  color: var(--cream); padding: 100px 30px;
+  margin-top: 40px;
+  position: relative; overflow: hidden;
+}
+.contact-section::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(232,184,125,.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(200,137,77,.15), transparent 40%);
+  animation: bgShift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.contact-section .container { position: relative; z-index: 1; }
+.contact-section .section-label { color: var(--caramel-light); }
+.contact-section .section-label::before { background: var(--caramel-light); }
+.contact-section .section-title { color: var(--cream); }
+.contact-section .section-title em { color: var(--caramel-light); }
+.contact-section .section-desc { color: rgba(251,246,239,.75); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 26px; }
+.contact-item {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 18px; border-radius: 16px;
+  transition: all var(--t);
+  border: 1px solid transparent;
+}
+.contact-item:hover {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(232,184,125,.2);
+}
+.contact-icon {
+  width: 50px; height: 50px; flex-shrink: 0;
+  background: rgba(232,184,125,.15);
+  border: 1px solid rgba(232,184,125,.3);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: all var(--t);
+}
+.contact-item:hover .contact-icon {
+  background: var(--caramel); border-color: var(--caramel);
+  transform: rotate(-8deg) scale(1.05);
+}
+.contact-item h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--caramel-light); margin-bottom: 6px;
+}
+.contact-item p {
+  font-size: 15px; color: var(--cream);
+  font-weight: 500; line-height: 1.5;
+  word-break: break-word;
+}
+.contact-item p a { color: var(--cream); transition: color var(--t); }
+.contact-item p a:hover { color: var(--caramel-light); }
+.contact-item .placeholder-hint {
+  display: block; font-size: 11.5px;
+  color: rgba(232,184,125,.75);
+  font-weight: 400; margin-top: 4px; font-style: italic;
+}
+
+.contact-map {
+  border-radius: var(--radius); overflow: hidden;
+  min-height: 420px;
+  background: linear-gradient(135deg, #5d4037, #3d2817);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(232,184,125,.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.map-content { text-align: center; color: var(--caramel-light); padding: 30px; }
+.map-content .map-icon {
+  font-size: 70px; margin-bottom: 16px;
+  animation: float 4s ease-in-out infinite;
+}
+.map-content h3 { font-size: 20px; color: var(--cream); margin-bottom: 8px; }
+.map-content p {
+  font-size: 13.5px; color: rgba(251,246,239,.7);
+  line-height: 1.6; max-width: 260px; margin: 0 auto;
+}
+
+footer {
+  background: #2c1810;
+  color: rgba(251,246,239,.55);
+  padding: 40px 30px; text-align: center;
+  font-size: 13.5px;
+  position: relative; z-index: 5;
+}
+.footer-socials {
+  display: flex; justify-content: center;
+  gap: 12px; margin-bottom: 20px;
+}
+.footer-socials a {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(232,184,125,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; transition: all var(--t);
+  color: var(--cream);
+  border: 1px solid rgba(232,184,125,.2);
+}
+.footer-socials a:hover {
+  background: var(--caramel); color: var(--white);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(200,137,77,.4);
+}
+
+.back-to-top {
+  position: fixed; bottom: 30px; right: 30px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--caramel), var(--caramel-dark));
+  color: var(--white); font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 25px rgba(200,137,77,.4);
+  cursor: pointer;
+  opacity: 0; transform: translateY(20px);
+  pointer-events: none; transition: all var(--t);
+  z-index: 90;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.back-to-top:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(200,137,77,.55);
+}
+
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-stagger > * {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal-stagger.visible > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: .1s; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: .2s; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: .3s; }
+
+@media (max-width: 968px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { height: 420px; }
+  .coffee-display { width: 260px; height: 260px; }
+  .cup-emoji { font-size: 120px; }
+  @keyframes orbitSpin {
+    from { transform: translate(0, -150px) rotate(0deg); }
+    to   { transform: translate(0, -150px) rotate(360deg); }
+  }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .gallery-item.wide { grid-column: span 1; }
+  .menu-scroll-wrapper { padding: 0 20px; }
+  .menu-scroll-wrapper::before,
+  .menu-scroll-wrapper::after { width: 30px; }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px); left: 20px; right: 20px;
+    background: var(--white);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    flex-direction: column; gap: 16px;
+    box-shadow: var(--shadow-lg);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; animation: fadeInUp .3s ease; }
+  .nav-links a { font-size: 16px; padding: 8px 0; }
+  .burger { display: flex; }
+  .nav-cta { display: none; }
+
+  .hero { padding: 110px 20px 70px; }
+  .hero h1 { font-size: 2rem; letter-spacing: -.8px; }
+  .hero-sub { font-size: 1rem; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .hero-stats strong { font-size: 22px; }
+  .hero-stats span { font-size: 11px; }
+  .hero-stats > div::before { display: none; }
+  .floating-badge { padding: 9px 13px; font-size: 11.5px; }
+  .floating-badge .icon { width: 24px; height: 24px; font-size: 12px; }
+  .floating-badge.b1 { left: -10px; top: 10px; }
+  .floating-badge.b2 { right: -10px; top: 60px; }
+  .floating-badge.b3 { left: 10px; bottom: 20px; }
+
+  .coffee-display { width: 220px; height: 220px; }
+  .cup-emoji { font-size: 100px; }
+  .orbit-bean { width: 16px; height: 20px; }
+
+  section { padding: 60px 20px; }
+  .menu-card { flex: 0 0 260px; padding: 22px 18px; }
+  .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+  .gallery-item.tall { grid-row: span 1; }
+  .about-features { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.7rem; }
+  .contact-section { padding: 70px 20px; }
+  .contact-item { padding: 14px; gap: 14px; }
+  .contact-icon { width: 44px; height: 44px; font-size: 18px; }
+  .back-to-top { bottom: 20px; right: 20px; width: 46px; height: 46px; font-size: 20px; }
+  .btn { padding: 13px 24px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .particle { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div id="particles"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">☕</span>
+      <span>Тут може бути ваша назва</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#menu">Меню</a>
+      <a href="#about">Про нас</a>
+      <a href="#gallery">Фото</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contact">Контакти</a>
+    </div>
+    <a href="#menu" class="nav-cta">Замовити ☕</a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">
+        <span class="dot"></span>
+        <span id="seasonBadge">Сезонний настрій</span>
+      </span>
+      <h1>Кава на ходу<br><em>без компромісів</em></h1>
+      <p class="hero-sub">Свіжообсмажені зерна, швидке приготування, зручне розташування. Готуємо так, щоб ви не запізнювались.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Переглянути меню →</a>
+        <a href="#contact" class="btn btn-ghost">📍 Як нас знайти</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>XX+</strong><span>тут буде к-ть видів кави</span></div>
+        <div><strong>X.X★</strong><span>тут буде ваш рейтинг</span></div>
+        <div><strong>XX</strong><span>тут буде ваш стаж роботи</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="coffee-display">
+        <div class="steam-container">
+          <span class="steam-line"></span>
+          <span class="steam-line"></span>
+          <span class="steam-line"></span>
+        </div>
+        <div class="cup-emoji">☕</div>
+        <div class="orbit">
+          <div class="orbit-bean"></div>
+          <div class="orbit-bean"></div>
+          <div class="orbit-bean"></div>
+          <div class="orbit-bean"></div>
+        </div>
+      </div>
+      <div class="floating-badge b1"><span class="icon">⚡</span>Швидко — з собою</div>
+      <div class="floating-badge b2"><span class="icon">🌿</span>Свіже обсмаження</div>
+      <div class="floating-badge b3"><span class="icon">📍</span>Зручне розташування</div>
+      <div class="scroll-indicator">
+        <div class="scroll-mouse"></div>
+        <span>Гортайте</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Наш асортимент</span>
+      <h2 class="section-title">Меню <em>кав'ярні</em></h2>
+      <p class="section-desc">Прокрутіть меню, щоб побачити більше. Кожен напій — з деталями: зерно, обсмаження, обʼєм.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" data-cat="coffee">☕ Кава</button>
+      <button class="tab" data-cat="drinks">🍵 Інші напої</button>
+      <button class="tab" data-cat="food">🥐 Випічка</button>
+    </div>
+    <div class="menu-scroll-wrapper reveal">
+      <div class="menu-scroll" id="menuScroll"></div>
+    </div>
+    <div class="menu-controls reveal">
+      <button class="scroll-btn" id="prev" aria-label="Назад">‹</button>
+      <button class="scroll-btn" id="next" aria-label="Вперед">›</button>
+    </div>
+    <div class="scroll-hint reveal">
+      <span>Перетягніть мишею або гортайте</span>
+      <span class="arrows">← →</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img src="photos/about.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback">
+          <span class="pf-icon">📷</span>
+          <span class="pf-text">Тут буде ваше фото</span>
+          <span class="pf-hint">photos/about.jpg</span>
+        </div>
+        <div class="about-stamp">
+          Тут буде ваше фото
+          <small>кава / напої / зерна</small>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <span class="section-label">Про нас</span>
+        <h2 class="section-title">Швидко, смачно, <em>поруч</em></h2>
+        <p>Ми — кав'ярня формату «з собою». Тут не потрібно чекати та шукати столик: ви замовляєте, отримуєте напій і йдете далі у своїх справах. Наше завдання — зробити вашу каву швидко, але без компромісів у якості.</p>
+        <p>Тут ви можете написати кілька речень про свою кав'ярню: коли почали, хто варить, що вас відрізняє. Це місце для вашої історії.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">⚡</div>
+            <div><h4>Швидко</h4><p>Ваш напій готовий за лічені хвилини</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🌿</div>
+            <div><h4>Свіжі зерна</h4><p>Тут напишіть про своїх постачальників</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">☕</div>
+            <div><h4>З собою</h4><p>Спеціальні кришки та стакани для ходу</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">📍</div>
+            <div><h4>Поруч</h4><p>Зручне розташування — впишіть своє</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Чому ми</span>
+      <h2 class="section-title">Три причини <em>зайти</em></h2>
+    </div>
+    <div class="features-grid reveal-stagger">
+      <div class="feature-card">
+        <div class="feature-icon">☕</div>
+        <h3>Преміальні зерна</h3>
+        <p>Тут напишіть про свої зерна: звідки, яке обсмаження, чим ви відрізняєтесь від інших.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Швидке обслуговування</h3>
+        <p>Формат «з собою» — жодних довгих очікувань. Приходьте навіть у перерву між справами.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Завжди поруч</h3>
+        <p>Тут напишіть про розташування: біля метро, офісу, парку — те, що важливо вашим клієнтам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Фото</span>
+      <h2 class="section-title">Тут будуть <em>ваші фото</em></h2>
+      <p class="section-desc">Тут будуть фото ваших напоїв, кави, зерен — усе, що показує вашу якість</p>
+    </div>
+    <div class="gallery-grid reveal-stagger">
+      <div class="gallery-item tall">
+        <img src="photos/gallery-1.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-1.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="photos/gallery-2.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-2.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photos/gallery-3.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-3.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photos/gallery-4.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-4.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="photos/gallery-5.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-5.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photos/gallery-6.jpg" alt="Тут буде ваше фото" onerror="this.style.display='none';this.parentElement.classList.add('no-photo')">
+        <div class="photo-fallback"><span class="pf-icon">📷</span><span class="pf-text">Тут буде ваше фото</span><span class="pf-hint">photos/gallery-6.jpg</span></div>
+        <div class="gallery-caption">Тут буде ваше фото</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Відгуки</span>
+      <h2 class="section-title">Тут можуть бути <em>ваші відгуки</em></h2>
+      <p class="section-desc">Тут можуть бути ваші реальні відгуки з Google Maps</p>
+    </div>
+    <div class="testimonials-grid reveal-stagger">
+      <div class="testimonial">
+        <p class="testimonial-text">Тут може бути ваш реальний відгук з Google Maps. Замініть цей текст на справжній відгук вашого клієнта.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">?</div>
+          <div><div class="author-name">Ім'я клієнта</div><div class="author-role">Тут буде роль / час</div></div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">Тут може бути ваш реальний відгук з Google Maps. Замініть цей текст на справжній відгук вашого клієнта.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">?</div>
+          <div><div class="author-name">Ім'я клієнта</div><div class="author-role">Тут буде роль / час</div></div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">Тут може бути ваш реальний відгук з Google Maps. Замініть цей текст на справжній відгук вашого клієнта.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">?</div>
+          <div><div class="author-name">Ім'я клієнта</div><div class="author-role">Тут буде роль / час</div></div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-note reveal">
+      💡 <strong>Підказка:</strong> тут можна вставити віджет Google Maps з вашими реальними відгуками або просто скопіювати тексти відгуків клієнтів із вашої сторінки Google Business.
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Завітайте</span>
+      <h2 class="section-title">Ми чекаємо <em>на вас</em></h2>
+      <p class="section-desc">Тут напишіть, де вас знайти та як з вами зв'язатися</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Адреса</h4>
+            <p>Тут може бути ваша адреса</p>
+            <span class="placeholder-hint">напр. вул. Ваша, 1, біля метро</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Телефон</h4>
+            <p><a href="tel:+380000000000">Тут може бути ваш номер телефону</a></p>
+            <span class="placeholder-hint">напр. +380 XX XXX XX XX</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📷</div>
+          <div>
+            <h4>Instagram</h4>
+            <p><a href="https://instagram.com/your_instagram" target="_blank" rel="noopener">Тут може бути ваш Instagram</a></p>
+            <span class="placeholder-hint">напр. @your_instagram</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Години роботи</h4>
+            <p>Тут можуть бути ваші години роботи</p>
+            <span class="placeholder-hint">напр. Пн–Пт 8:00–22:00, Сб–Нд 9:00–21:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map reveal">
+        <div class="map-content">
+          <div class="map-icon">🗺️</div>
+          <h3>Тут буде ваша карта</h3>
+          <p>Вставте Google Maps, Apple Maps або власне зображення з позначкою вашого закладу</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-socials">
+    <a href="https://instagram.com/your_instagram" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="Telegram">✈</a>
+    <a href="tel:+380000000000" aria-label="Телефон">📞</a>
+  </div>
+  <p>© 2024 Тут може бути ваша назва. Зроблено з ❤️ та ☕</p>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Вгору">↑</button>
+
+<script>
+function getSeason() {
+  const m = new Date().getMonth();
+  if (m === 11 || m <= 1) return 'winter';
+  if (m >= 2 && m <= 4) return 'spring';
+  if (m >= 5 && m <= 7) return 'summer';
+  return 'autumn';
+}
+const season = getSeason();
+document.body.classList.add(season);
+
+const seasonInfo = {
+  winter: { badge: '❄ Зимова кава',    seasonal: ['❄','❅','❆'] },
+  spring: { badge: '🌸 Весняна кава',    seasonal: ['🌸','🌷','🌺'] },
+  summer: { badge: '☀ Літня прохолода',  seasonal: ['✨','☀','🌟'] },
+  autumn: { badge: '🍂 Осінній затишок', seasonal: ['🍂','🍁','🍃'] },
+};
+document.getElementById('seasonBadge').textContent = seasonInfo[season].badge;
+
+const particles = document.getElementById('particles');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  function createBean() {
+    const b = document.createElement('div');
+    b.className = 'particle bean';
+    const size = 10 + Math.random() * 12;
+    b.style.width = size + 'px';
+    b.style.height = (size * 1.3) + 'px';
+    b.style.left = Math.random() * 100 + 'vw';
+    b.style.animationDuration = (9 + Math.random() * 12) + 's';
+    b.style.animationDelay = (-Math.random() * 25) + 's';
+    b.style.setProperty('--p-opacity', 0.55 + Math.random() * 0.4);
+    particles.appendChild(b);
+  }
+  for (let i = 0; i < 22; i++) createBean();
+
+  const seasChars = seasonInfo[season].seasonal;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle seasonal';
+    p.textContent = seasChars[Math.floor(Math.random() * seasChars.length)];
+    p.style.fontSize = (11 + Math.random() * 12) + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (-Math.random() * 25) + 's';
+    p.style.setProperty('--p-opacity', 0.35 + Math.random() * 0.35);
+    particles.appendChild(p);
+  }
+}
+
+const menuData = {
+  coffee: [
+    { emoji:'☕', name:'Еспресо', badge:'Хіт', badgeType:'hot',
+      desc:'Класика італійського еспресо. Міцний, насичений, з горіховим посмаком.',
+      details:[{label:'Зерно',value:'Бразилія + Колумбія'},{label:'Обсмаження',value:'Темне'}],
+      sizes:[{vol:'30 мл',price:'45 ₴'},{vol:'60 мл',price:'65 ₴'}] },
+    { emoji:'🍵', name:'Американо',
+      desc:'Класичний американо з гарячою водою. М\'який, збалансований.',
+      details:[{label:'Зерно',value:'Бразилія'},{label:'Обсмаження',value:'Середнє'}],
+      sizes:[{vol:'250 мл',price:'55 ₴'},{vol:'350 мл',price:'65 ₴'}] },
+    { emoji:'🥛', name:'Капучино', badge:'Хіт', badgeType:'hot',
+      desc:'Ніжна молочна пінка + насичений еспресо. Класичні пропорції.',
+      details:[{label:'Зерно',value:'Бразилія + Ефіопія'},{label:'Молоко',value:'Коров\'яче / рослинне'}],
+      sizes:[{vol:'250 мл',price:'70 ₴'},{vol:'350 мл',price:'85 ₴'}] },
+    { emoji:'☕', name:'Лате',
+      desc:'Молочний, з ароматом еспресо. Ідеальний для ранку.',
+      details:[{label:'Зерно',value:'Бразилія + Колумбія'},{label:'Молоко',value:'Коров\'яче / рослинне'}],
+      sizes:[{vol:'300 мл',price:'75 ₴'},{vol:'450 мл',price:'90 ₴'}] },
+    { emoji:'🥛', name:'Флет-вайт',
+      desc:'Подвійний еспресо + мікропінка. Насичений і ніжний одночасно.',
+      details:[{label:'Зерно',value:'Ефіопія'},{label:'Пропорція',value:'2:3'}],
+      sizes:[{vol:'200 мл',price:'80 ₴'},{vol:'300 мл',price:'95 ₴'}] },
+    { emoji:'🍫', name:'Мока',
+      desc:'Кава з шоколадом та вершками. Для тих, хто любить солодке.',
+      details:[{label:'Зерно',value:'Бразилія'},{label:'Шоколад',value:'Темний 70%'}],
+      sizes:[{vol:'300 мл',price:'85 ₴'},{vol:'450 мл',price:'100 ₴'}] },
+    { emoji:'🧊', name:'Айс-лате', badge:'NEW', badgeType:'new',
+      desc:'Холодний освіжаючий лате з льодом. Ідеально влітку.',
+      details:[{label:'Зерно',value:'Бразилія + Ефіопія'},{label:'Лід',value:'Кубиковий'}],
+      sizes:[{vol:'300 мл',price:'80 ₴'},{vol:'450 мл',price:'95 ₴'}] },
+    { emoji:'🥤', name:'Раф-кава',
+      desc:'Ніжна вершкова кава. З ваніллю або карамеллю на вибір.',
+      details:[{label:'Зерно',value:'Колумбія'},{label:'Вершки',value:'11%'}],
+      sizes:[{vol:'300 мл',price:'90 ₴'},{vol:'450 мл',price:'105 ₴'}] },
+  ],
+  drinks: [
+    { emoji:'🍫', name:'Какао',
+      desc:'Гарячий шоколад з маршмелоу. Тепло та затишно.',
+      details:[{label:'Шоколад',value:'Темний'},{label:'Топінг',value:'Маршмелоу'}],
+      sizes:[{vol:'250 мл',price:'65 ₴'},{vol:'350 мл',price:'80 ₴'}] },
+    { emoji:'🍵', name:'Чай',
+      desc:'Чорний, зелений або трав\'яний на вибір. З лимоном чи медом.',
+      details:[{label:'Тип',value:'Чорний / зелений / трав\'яний'},{label:'Додатки',value:'Лимон, мед, м\'ята'}],
+      sizes:[{vol:'350 мл',price:'45 ₴'},{vol:'500 мл',price:'60 ₴'}] },
+    { emoji:'🍃', name:'Матча-лате',
+      desc:'Японський зелений чай з молоком. Багатий на антиоксиданти.',
+      details:[{label:'Матча',value:'Церемоніальна'},{label:'Молоко',value:'Коров\'яче / рослинне'}],
+      sizes:[{vol:'300 мл',price:'90 ₴'},{vol:'450 мл',price:'105 ₴'}] },
+    { emoji:'🍋', name:'Лимонад',
+      desc:'Домашній лимонад з м\'ятою та льодом. Освіжаючий.',
+      details:[{label:'Смак',value:'Класичний / ягідний'},{label:'Лід',value:'Так'}],
+      sizes:[{vol:'400 мл',price:'60 ₴'},{vol:'600 мл',price:'75 ₴'}] },
+    { emoji:'🍊', name:'Фреш',
+      desc:'Свіжовичавлений сік. Апельсин, грейпфрут, яблуко.',
+      details:[{label:'Фрукти',value:'Апельсин / грейпфрут / яблуко'},{label:'Виготовлення',value:'На місці'}],
+      sizes:[{vol:'250 мл',price:'70 ₴'},{vol:'400 мл',price:'90 ₴'}] },
+  ],
+  food: [
+    { emoji:'🥐', name:'Круасан', badge:'Хіт', badgeType:'hot',
+      desc:'Класичний хрусткий круасан. Свіжий, з маслом.',
+      details:[{label:'Тісто',value:'Листкове'},{label:'Начинка',value:'Без начинки'}],
+      sizes:[{vol:'1 шт',price:'60 ₴'},{vol:'2 шт',price:'110 ₴'}] },
+    { emoji:'🥐', name:'Круасан з шоколадом',
+      desc:'З начинкою з темного шоколаду. Солодкий, насичений.',
+      details:[{label:'Тісто',value:'Листкове'},{label:'Начинка',value:'Темний шоколад'}],
+      sizes:[{vol:'1 шт',price:'75 ₴'}] },
+    { emoji:'🥐', name:'Круасан з мигдалем',
+      desc:'Повітряний круасан з мигдалевим кремом.',
+      details:[{label:'Тісто',value:'Листкове'},{label:'Начинка',value:'Мигдалевий крем'}],
+      sizes:[{vol:'1 шт',price:'80 ₴'}] },
+    { emoji:'🍰', name:'Чізкейк',
+      desc:'Класичний нью-йоркський чізкейк. Ніжний, вершковий.',
+      details:[{label:'Сир',value:'Вершковий'},{label:'Основа',value:'Пісочна'}],
+      sizes:[{vol:'1 шм',price:'95 ₴'},{vol:'цілий',price:'650 ₴'}] },
+    { emoji:'🍪', name:'Печиво',
+      desc:'Домашнє печиво з шоколадом. Хрустке зовні, м\'яке всередині.',
+      details:[{label:'Тісто',value:'Пісочне'},{label:'Додатки',value:'Шоколад'}],
+      sizes:[{vol:'1 шт',price:'35 ₴'},{vol:'5 шт',price:'150 ₴'}] },
+    { emoji:'🧁', name:'Мафін',
+      desc:'Мафін з чорницею або шоколадом. Ніжний і ароматний.',
+      details:[{label:'Смак',value:'Чорниця / шоколад'},{label:'Тісто',value:'Бісквітне'}],
+      sizes:[{vol:'1 шт',price:'55 ₴'}] },
+    { emoji:'🥧', name:'Синнабон',
+      desc:'Булочка з корицею та глазур\'ю. Ароматна, тепла.',
+      details:[{label:'Спеція',value:'Кориця'},{label:'Глазур',value:'Вершкова'}],
+      sizes:[{vol:'1 шт',price:'80 ₴'}] },
+  ],
+};
+
+const menuScroll = document.getElementById('menuScroll');
+
+function renderMenu(cat) {
+  menuScroll.innerHTML = '';
+  menuData[cat].forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'menu-card';
+    card.innerHTML = `
+      ${item.badge ? `<span class="card-badge ${item.badgeType || ''}">${item.badge}</span>` : ''}
+      <span class="card-emoji">${item.emoji}</span>
+      <h3>${item.name}</h3>
+      <p class="card-desc">${item.desc}</p>
+      <div class="card-details">
+        ${item.details.map(d => `<div class="detail-row"><span class="detail-label">${d.label}</span><span class="detail-value">${d.value}</span></div>`).join('')}
+      </div>
+      <div class="card-sizes">
+        ${item.sizes.map(s => `<button class="size" type="button"><span class="vol">${s.vol}</span><span class="price">${s.price}</span></button>`).join('')}
+      </div>
+    `;
+    menuScroll.appendChild(card);
+  });
+  menuScroll.scrollLeft = 0;
+  initCardTilt();
+}
+renderMenu('coffee');
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderMenu(tab.dataset.cat);
+  });
+});
+
+document.getElementById('prev').onclick = () => menuScroll.scrollBy({ left: -320, behavior: 'smooth' });
+document.getElementById('next').onclick = () => menuScroll.scrollBy({ left: 320, behavior: 'smooth' });
+
+let isDown = false, startX, startScroll;
+menuScroll.addEventListener('mousedown', e => {
+  isDown = true; menuScroll.classList.add('grabbing');
+  startX = e.pageX - menuScroll.offsetLeft;
+  startScroll = menuScroll.scrollLeft;
+});
+['mouseup','mouseleave'].forEach(ev => menuScroll.addEventListener(ev, () => {
+  isDown = false; menuScroll.classList.remove('grabbing');
+}));
+menuScroll.addEventListener('mousemove', e => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - menuScroll.offsetLeft;
+  menuScroll.scrollLeft = startScroll - (x - startX) * 1.5;
+});
+
+let touchStartX = 0, touchScrollLeft = 0;
+menuScroll.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].pageX;
+  touchScrollLeft = menuScroll.scrollLeft;
+}, { passive: true });
+menuScroll.addEventListener('touchmove', e => {
+  const dx = touchStartX - e.touches[0].pageX;
+  menuScroll.scrollLeft = touchScrollLeft + dx;
+}, { passive: true });
+
+function initCardTilt() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.querySelectorAll('.menu-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotX = (y - rect.height / 2) / 25;
+      const rotY = (rect.width / 2 - x) / 25;
+      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+
+document.querySelectorAll('.btn, .scroll-btn, .tab, .size').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+const nav = document.getElementById('nav');
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+  backToTop.classList.toggle('visible', window.scrollY > 500);
+}, { passive: true });
+backToTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  burger.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('active');
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+const heroVisual = document.querySelector('.hero-visual');
+if (heroVisual && window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 15;
+    const y = (e.clientY / window.innerHeight - 0.5) * 15;
+    const display = heroVisual.querySelector('.coffee-display');
+    if (display) display.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+  });
+}
+</script>
+</body>
+</html>
